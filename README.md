@@ -93,10 +93,10 @@ See [lisnoti.com](https://lisnoti.com/index.html#using-lisnoti-for-websites) for
 
 For LaTeX users, Lisnoti (but currently not Lisnoti Code) is available on CTAN as the [lisnoti package](https://ctan.org/pkg/lisnoti):
 
-- [*Pending addition to TeX Live*] In TeX Live, run `tlmgr install lisnoti`.
-- [*Pending addition to MiKTeX*] In MiKTeX, open MiKTeX Console, go to *Packages*, search for lisnoti, select it and click *+*. Or, at a command prompt, run `miktex packages install lisnoti`.
+- In TeX Live, run `tlmgr install lisnoti`.
+- In MiKTeX, open MiKTeX Console, go to *Packages*, search for lisnoti, select it and click *+*. Or, at a command prompt, run `miktex packages install lisnoti`.
 
-> In the period before the package is added to TeX Live and MiKTeX, you can still simply install the fonts as in [1 above](#1-install-it) and the commands below will find them.
+> You can also simply install the fonts as in [1 above](#1-install-it) and the commands below will find them.
 
 Note that using Lisnoti in LaTeX requires LuaLaTeX or XeLaTeX.
 

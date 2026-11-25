@@ -10,6 +10,12 @@
 
 - [*Next release*] Drop the `MATH` table from Italic and Bold Italic. Nothing known uses it there: Word judges a maths font by its Regular style, and `\boldmath` in LaTeX uses the Bold style. This will make each of those two files about 7.5% smaller.
 
+- [*Next release*] The dot on '∔' (Dot Plus, U+2214) is not round, but it should be. See e.g. '∸' Dot Minus, U+2238 for how the dot in a dotted operator should look. Check for other instances of the wrong dot in mathematical operators.
+
+- [*Next release*] Consider adding small serifs to '∑' (N-ary Summation, U+2211), and propagating this to other glyphs based on it.
+
+- Redraw the legacy Unicode ligature glyphs 'ﬅ' (Latin Small Ligature Long S T, U+FB05) and 'ﬆ' (Latin Small Ligature ST, U+FB06) as normal Lisnoti text.
+
 - [*Long term -- not an immediate priority*] Consider creating a variable weight version of Lisnoti. (There is a variable weight version of Noto Sans, but not of Noto Sans Math.)
 
 - [*Retained as a future option*] Consider conventional text ligatures (or an equivalent).
