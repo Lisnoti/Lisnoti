@@ -8,27 +8,81 @@
 
 ## [Unreleased]
 
-- [*Next release*] Drop the `MATH` table from Italic and Bold Italic. Nothing known uses it there: Word judges a maths font by its Regular style, and `\boldmath` in LaTeX uses the Bold style. This will make each of those two files about 7.5% smaller.
-
-- [*Next release*] The dot on '∔' (Dot Plus, U+2214) is not round, but it should be. See e.g. '∸' Dot Minus, U+2238 for how the dot in a dotted operator should look. Check for other instances of the wrong dot in mathematical operators.
-
 - [*Next release*] Consider adding small serifs to '∑' (N-ary Summation, U+2211), and propagating this to other glyphs based on it.
 
-- Redraw the legacy Unicode ligature glyphs 'ﬅ' (Latin Small Ligature Long S T, U+FB05) and 'ﬆ' (Latin Small Ligature ST, U+FB06) as normal Lisnoti text.
+- [*Next release*] Consider (yet again) redrawing 'α' (Greek Small Letter Alpha, U+03B1) for improved clarity and aesthetics.
 
 - [*Long term -- not an immediate priority*] Consider creating a variable weight version of Lisnoti. (There is a variable weight version of Noto Sans, but not of Noto Sans Math.)
 
 - [*Retained as a future option*] Consider conventional text ligatures (or an equivalent).
-    - I'm unconvinced on the justification of standard text ligatures for Lisnoti -- there are no serious collisions and many conventional ligatures look affected to my eye.
-    - They could save a little bit of space, but (a) I think the gain marginal and (b) not all sans serif fonts with these ligatures do make the ligatures narrower.
+    - I'm unconvinced that standard text ligatures make sense for Lisnoti -- 
+        there are no serious collisions and many conventional ligature styles look affected to my eye.
+        Yes, ligatures could save a little bit of space, but
+        (a) I think the gain marginal and
+        (b) not all sans serif fonts with these ligatures do make the ligatures narrower.
     - Moderate case for: 'ff', 'ft', 'tt', 'tf' because the crosses end up very close to each other.
     - Weak case for: 'fi', 'fl', 'ffi', 'ffl'.
         - If you do 'fl' then I think you should do all of 'f' followed by 'bhijkl', but only Calibri actually does this.
         - If you do 'fi' then you should probably also do 'fj' (although it's pretty unlikely to occur in practice).
     - I find the dot on the 'i' helps me read 'fi'. 'Fee fi fo fum.' If anything, pull back the curl on the top of the 'f' in 'fi' to make the 'i' clearer.
-    - Consider glyph substitution retaining the same width and with only subtle changes:
+    - Consider glyph substitution that retains the same width and has only subtle changes:
         - Substitute the standard 'f' glyph for one with a *curtailed top* when it is followed by a glyph it gets too close to, i.e. 'b', 'h', 'i', 'j', 'k', 'l'. This affects 'fb', 'fh', 'fi', 'fj', 'fk', 'fl'.
         - Substitute the standard glyphs with crosses, i.e. 'f' and 't', for ones with a *curtailed right cross* when followed by a glyph with a cross. This affects 'ff', 'ft', 'tf', 'tt'.
+
+
+## [2.007] - 2026-12-02
+
+### Added
+
+- The codepoints for the Math Script-style Alternates feature (`ssty`) in Regular and Bold are now determined using the following common rule:
+    - codepoints with script versions in Noto Sans Math,
+    - plain TeX symbols, e.g. '÷', '×', '≤', '→',
+    - twelve big operators (e.g. '∏', '⋃'), and
+    - the Mathematical Alphanumeric Symbols block *except* fraktur and script.
+
+    This means that Regular and Bold now each have script versions of *the same* 1,119 codepoints (vs 575 and 559 in 2.006). I think this feature is used primarily by TeX for sub and super scripts (and second-level scripts).
+
+- The superscript feature (`sups`) now covers every ASCII letter and figure, and '( ) + = −'. In 2.006 the only letter was 'n', so software using the feature (e.g. the LaTeX package `realscripts`) left the other letters at full size in superscripts such as '4th' or a footnote mark 'a'. There are no Unicode codepoints for superscript capital versions of 'S', 'X', 'Y' and 'Z' and so they have been drawn for `sups` using the same rules as for codepoints with superscript versions.
+
+### Changed
+
+- Mathematical sub/super scripts are now 70% of the text size, and second-level scripts 57% (vs 60% and 50% in 2.006), in line with most other maths fonts. As a follow-on change, subscripts sit lower so that a subscript stays at the same depth when a superscript is added.
+
+- The spacing of the Math Script-style Alternates (`ssty`) now follows one rule to ensure consistency: each glyph's width is its text width scaled up, plus the same small amount for every glyph. Digits in sub/super scripts are therefore all the same width.
+
+- Maths italic '𝑎' (U+1D44E) and maths bold italic '𝒂' (U+1D482) are now based on the single-storey glyphs in Lisnoti Italic and Bold Italic. From 2.000 to 2.006, they inherited a slanted double-storey glyph from Noto Sans Math. If the issue for Noto Sans Math was that a single-storey '*a*' looked too similar to Greek small letter alpha '*α*' (U+03B1) then that does not apply to Lisnoti because '*α*' was redrawn in 2.005. The sans-serif equivalents '𝘢' (U+1D622) and '𝙖' (U+1D656) share the same glyphs.
+
+- Maths italic 'ℎ' (Planck Constant, U+210E) in Regular and Bold is now based on the 'h' in Lisnoti Italic, like the other maths italic letters.
+
+- The legacy Unicode ligature glyphs 'ﬆ' (Latin Small Ligature ST, U+FB06) and 'ﬅ' (Latin Small Ligature Long S T, U+FB05) are now drawn the same as the separate letters, which is consistent with Lisnoti's treatment of the other legacy Latin ligature glyphs 'ﬀ' 'ﬁ' 'ﬂ' 'ﬃ' 'ﬄ'. In 2.006 and earlier Lisnoti inherited Noto Sans's joined-up versions.
+
+- The block elements '▀' '▄' '█' '▌' '▐' '░' '▒' '▓' (U+2580 to U+2593) have been moved down so that they line up with the box drawing characters, e.g. '─' (U+2500) and '│' (U+2502).
+
+### Fixed
+
+- The dots on '∔' (Dot Plus, U+2214), '÷' (Division Sign, U+00F7), '≔' (Colon Equals, U+2254), '≕' (Equals Colon, U+2255) and '⩴' (Double Colon Equal, U+2A74) have been changed from ovals (derived from the text full stop) to round, like the dot in the other dotted maths operators, e.g. '∸' (Dot Minus, U+2238).
+
+- In Italic and Bold Italic the superscript minus '⁻' (U+207B) and subscript minus '₋' (U+208B) are now consistent with Lisnoti's treatment of minus signs elsewhere. From 2.000 to 2.006 they were incorrectly drawn too low and shorter than the corresponding plus signs.
+
+- The horizontal strokes in the '⹕' '⹖' '⹗' '⹘' (U+2E55 to U+2E58) glyphs are now positioned correctly. In Italic and Bold Italic, they sat beside the bracket instead of crossing it, and the closing brackets leaned backwards. In Bold, they were off the centre of the bracket's stem.
+
+- An improved algorithm has been used to derive the Math Script-style Alternates (`ssty`):
+    - The previous algorithm fitted each glyph back to its own height after adding weight, so a tall glyph kept the extra weight and a glyph that is all bar lost it. An example was that the script minus '−' ended up lighter than the script plus '+'. The new algorithm makes the same adjustment to every glyph, so strokes of the same weight in text are the same weight in scripts.
+    - The previous algorithm gave a glyph no script version at all if the extra weight would cause parts of the adjusted glyph to collide, e.g. '≤' and '≥' in Bold. The new algorithm moves separate parts of a glyph apart before adding weight.
+
+- The shades '░' '▒' '▓' (Light Shade, Medium Shade and Dark Shade, U+2591 to U+2593) have been redrawn so that they are 25%, 50% and 75% black in all four styles. Previously the medium shade was as dark as the dark shade, and in Bold and Bold Italic all three were much too dark.
+
+### Removed
+
+- The `MATH` table has been dropped from Italic and Bold Italic because I don't think it's ever used -- Word determines a maths font from its Regular style and `\boldmath` in LaTeX uses the Bold style. Those two styles no longer declare the OpenType `math` script.
+
+- Math Script-style Alternates (`ssty`) have been dropped completely from Italic and Bold Italic because I don't think anything uses them. For instance, `unicode-math` uses the maths font, which is the Regular style, or the Bold style under `\boldmath`.
+
+- Fraktur, bold fraktur, script and bold script letters no longer have script versions, so in sub/super scripts they are a plain reduction of the text glyphs. They are already heavy and adding weight made the plain and bold versions hard to tell apart. 'ℓ' (U+2113) and '℘' (U+2118) keep theirs.
+
+- The subscript features (`subs` and `sinf`) no longer include the letters 'h k l m n p s t'. They now cover only the figures and '( ) + = −'. Unicode subscript codepoints such as 'ₙ' (U+2099) remain in the font.
+
+- Together the removals from Italic and Bold Italic make those files about 18% smaller than in 2.006. Regular and Bold are 3.0% and 3.6% larger respectively.
 
 
 ## [2.006] - 2026-11-02
@@ -88,7 +142,7 @@
 
 ### Added
 
-- Script style sets have been added for optically correct sub/super scripts and prime in LaTeX (the OpenType `ssty` feature, which `unicode-math` uses automatically). Sub/super scripts are now a little heavier and wider than a plain reduction of the text glyphs, so they are easier to read, and the prime in e.g. '*f*′' is now the same size as the text prime and sits just above the top of the '*f*'. (Requested in [issue #6](https://github.com/Lisnoti/Lisnoti/issues/6).)
+- Math Script-style Alternates (`ssty`) have been added for optically correct sub/super scripts and prime. (LaTeX `unicode-math` uses this OpenType feature automatically.) Sub/super scripts are now a little heavier and wider than a plain reduction of the text glyphs, so they are easier to read, and the prime in e.g. '*f*′' is now the same size as the text prime and sits just above the top of the '*f*'. (Requested in [issue #6](https://github.com/Lisnoti/Lisnoti/issues/6).)
 
 ### Fixed
 

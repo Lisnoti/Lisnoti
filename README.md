@@ -1,7 +1,7 @@
 # READ ME
 
 > [!NOTE]
-> This repo contains the font files for [**Lisnoti**](https://lisnoti.com/) and [**Lisnoti Code**](https://lisnoti.com/code/).
+> This repo contains the font files for [**Lisnoti**](https://lisnoti.com/), [**Lisnoti Code**](https://lisnoti.com/code/) and **Lisnoti Caption**.
 > 
 > For an introduction to the fonts and a chance to try them out go to the [**lisnoti.com**](https://lisnoti.com/) website.
 
@@ -15,15 +15,19 @@ The initial driver for Lisnoti was the lack of a suitable *proportional* font fo
 
 If you're interested in why Lisnoti exists, please see [this article](https://timgord.com/2024-01/lisnoti-a-proportional-font-that-works-for-coding-too/).
 
+Lisnoti fonts are available under the [SIL Open Font Licence (OFL)](https://openfontlicense.org/) in regular, italic, bold and bold-italic variants as OpenType fonts (`.ttf`).
 
-Lisnoti fonts are available in regular, italic, bold and bold-italic variants in OpenType (`.ttf`) and web (`.woff2`) formats under the [SIL Open Font Licence (OFL)](https://openfontlicense.org/). The current releases are:
+Lisnoti and Lisnoti Code are also available as web fonts (`.woff2`), optionally partitioned across multiple files for web page efficiency.
 
-|Font family|Folder|Version|Release date|
-|:---|:---|---:|:---:|
-|Lisnoti | `font-Lisnoti` | 2.006 |2026-11-02|
-|Lisnoti Code | `font-LisnotiCode` | 0.903 |2026-11-02|
+Lisnoti Caption is a version of Lisnoti suitable for setting footnote text. (In practice, this is specialist usage, although it will work by default in LaTeX via the Lisnoti CTAN package if the user specifies `\usepackage{lisnoti}`.)
 
-What has changed in each release is in [changelog-Lisnoti.md](changelog-Lisnoti.md) and [changelog-LisnotiCode.md](changelog-LisnotiCode.md).
+The latest versions are as follows:
+
+| Font family | Folder | Latest version | Latest release date | Changelog |
+|:---|:---|---:|:---:|:---|
+| Lisnoti | `font-Lisnoti` | 2.007 | 2026-12-02 | [changelog-Lisnoti.md](changelog-Lisnoti.md) |
+| Lisnoti Code | `font-LisnotiCode` | 0.904 | 2026-12-02 | [changelog-LisnotiCode.md](changelog-LisnotiCode.md) |
+| Lisnoti Caption | `font-LisnotiCaption` | 2.007 | 2026-12-02 | [changelog-LisnotiCaption.md](changelog-LisnotiCaption.md) |
 
 ## Get Lisnoti
 
@@ -36,7 +40,7 @@ To get Lisnoti to work on your computer, download [Lisnoti-ttf.zip](https://gith
 - Windows: select the font files, right-click and choose *Install*.
 - Mac: open the font files in Font Book.
 
-For Lisnoti Code, download [LisnotiCode-ttf.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-LisnotiCode/LisnotiCode-ttf.zip) instead.
+For Lisnoti Code and Lisnoti Caption, download [LisnotiCode-ttf.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-LisnotiCode/LisnotiCode-ttf.zip) or [LisnotiCaption-ttf.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-LisnotiCaption/LisnotiCaption-ttf.zip) instead.
 
 ### 2. Website &ndash; fonts served by your own site
 
@@ -91,30 +95,33 @@ See [lisnoti.com](https://lisnoti.com/index.html#using-lisnoti-for-websites) for
 
 ### 4. LaTeX
 
-For LaTeX users, Lisnoti (but currently not Lisnoti Code) is available on CTAN as the [lisnoti package](https://ctan.org/pkg/lisnoti):
+For LaTeX users, Lisnoti (together with Lisnoti Caption, but currently not Lisnoti Code) is available on CTAN as the [lisnoti package](https://ctan.org/pkg/lisnoti):
 
 - In TeX Live, run `tlmgr install lisnoti`.
 - In MiKTeX, open MiKTeX Console, go to *Packages*, search for lisnoti, select it and click *+*. Or, at a command prompt, run `miktex packages install lisnoti`.
-
-> You can also simply install the fonts as in [1 above](#1-install-it) and the commands below will find them.
 
 Note that using Lisnoti in LaTeX requires LuaLaTeX or XeLaTeX.
 
 Commands:
 
 ```latex
+\usepackage{lisnoti}
 \usepackage{unicode-math}
-\setmainfont{Lisnoti}
-\setsansfont{Lisnoti}
 \setmathfont{Lisnoti}
 \setmathfont{Lisnoti Bold}[version=bold]
 \setmathfont{Lisnoti}[range=\mathcal, StylisticSet=1]
 ```
 Notes:
-- If you use `amsmath`, load it *before* the above.
+- `\usepackage{lisnoti}` sets Lisnoti as the main and sans serif font. Text smaller than 9.5 point, such as footnotes, is set in Lisnoti Caption.
+- In a 12 point document footnotes are 10 point, so use `\usepackage[caption=10.5]{lisnoti}`.
+- `\usepackage[nocaption]{lisnoti}` sets Lisnoti at every size.
+- Maths is always set in Lisnoti, including in footnotes.
+- If you use `amsmath`, load it *before* `unicode-math`.
 - The `[version=bold]` line makes `\boldmath` and `\mathversion{bold}` work.
 - The `[range=\mathcal, StylisticSet=1]` line ensures standard behaviour for `\mathcal`, i.e. calligraphic capitals.
-- The order of the above lines matters &ndash; the `\mathcal, StylisticSet` line *must* follow the bold version line.
+- The order of the `\setmathfont` lines matters &ndash; the `\mathcal, StylisticSet` line *must* follow the bold version line.
+
+> You can also simply install the fonts as in [1 above](#1-install-it). In that case use `\setmainfont{Lisnoti}` and `\setsansfont{Lisnoti}` in place of `\usepackage{lisnoti}`. Lisnoti Caption is then not used.
 
 See [lisnoti.pdf](https://mirrors.ctan.org/fonts/lisnoti/lisnoti.pdf) for a specimen and more detail.
 
@@ -182,7 +189,7 @@ Each font family has its own folder (beginning `font-`), and within that folder,
 
 ## Credit
 
-Lisnoti and Lisnoti Code derive from Google's admirable
+Lisnoti, Lisnoti Code and Lisnoti Caption derive from Google's admirable
 [Noto](https://fonts.google.com/noto) fonts.
 
 Lisnoti's math functionality
@@ -190,7 +197,7 @@ derives from Khaled Hosny's wholesale redesign of [Noto Sans Math](https://fonts
 
 ## Feedback
 
-Comments on Lisnoti and Lisnoti Code are welcome on
+Comments on the Lisnoti family are welcome on
 [the GitHub discussions page](https://github.com/Lisnoti/Lisnoti/discussions).
 
 Please report bugs using

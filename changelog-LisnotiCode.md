@@ -6,6 +6,25 @@
 > The glyphs in this changelog are shown in the *local display font*, which
 > means that *they may not look like the actual Lisnoti Code version*.
 
+## [0.904] - 2026-12-02
+
+### Changed
+
+- Inherited from the [Lisnoti 2.007 update](changelog-Lisnoti.md#2007---2026-12-02):
+    - Round dots on '∔' (U+2214), '÷' (U+00F7), '≔' (U+2254), '≕' (U+2255) and '⩴' (U+2A74).
+    - Maths italic '𝑎' (U+1D44E) and maths bold italic '𝒂' (U+1D482) based on the single-storey glyphs in Lisnoti Italic and Bold Italic. The sans-serif equivalents '𝘢' (U+1D622) and '𝙖' (U+1D656) share the same glyphs.
+    - Maths italic 'ℎ' (Planck Constant, U+210E) in Regular and Bold based on the 'h' in Lisnoti Italic, like the other maths italic letters.
+    - 'ﬆ' (U+FB06) and 'ﬅ' (U+FB05) redrawn to look the same as the constituent letters.
+    - In Italic and Bold Italic, corrected superscript minus '⁻' (U+207B) and subscript minus '₋' (U+208B).
+    - In Bold, Italic and Bold Italic, corrected horizontal strokes in the '⹕' '⹖' '⹗' '⹘' (U+2E55 to U+2E58) glyphs.
+- The block elements '▀' '▄' '█' '▌' '▐' '░' '▒' '▓' (U+2580 to U+2593) now fill the same cell as the box drawing characters, with wide forms used in a run, as for box drawing.
+- The shades '░' '▒' '▓' (U+2591 to U+2593) have been redrawn with staggered round dots so that they are 25%, 50% and 75% black, as in Lisnoti 2.007.
+
+### Removed
+
+- The OpenType superscript and subscript features (`sups`, `subs` and `sinf`) are no longer carried over from Lisnoti. The superscript and subscript characters themselves, e.g. '²' (U+00B2) and 'ₙ' (U+2099), remain in the font.
+- For avoidance of doubt, none of Lisnoti 2.007's larger set of Math Script-style Alternates (`ssty`) is carried over (as was the case for 0.903).
+
 ## [0.903] - 2026-11-02
 
 ### Added

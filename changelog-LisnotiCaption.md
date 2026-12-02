@@ -1,0 +1,26 @@
+# Changelog for Lisnoti Caption
+
+> [!NOTE]
+> The glyphs in this changelog are shown in the *local display font*, which
+> means that *they may not look like the actual Lisnoti Caption version*.
+
+Lisnoti Caption takes its version number from the version of Lisnoti it is made from.
+
+## [2.007] - 2026-12-02
+
+### Added
+
+- Lisnoti Caption, a version of Lisnoti for text set small, such as footnotes, captions and tables at about 8 point. It comes in regular, italic, bold and bold italic.
+- It is made from [Lisnoti 2.007](changelog-Lisnoti.md#2007---2026-12-02) by making the same changes to every glyph:
+    - Glyphs are 6.6% wider, and the space between them is 6.6% wider too.
+    - Strokes are heavier: vertical strokes by about 11.5% and horizontal strokes by about 9%.
+    - Heights and the baseline are unchanged, apart from the extra weight of the strokes.
+- Where the heavier strokes would join parts of a glyph that are separate in Lisnoti, the parts are moved apart first. This mostly affects maths relations in Bold and Bold Italic, e.g. '⪯' (U+2AAF) and '≊' (U+224A).
+- Lisnoti Caption has the same characters and OpenType features as Lisnoti, including the OpenType `MATH` table in Regular and Bold.
+
+### Unchanged from Lisnoti
+
+- Devanagari, because its letters join one another along the headline (and to avoid breaking something I can't read).
+- The chess pieces '♔' to '♟' (U+2654 to U+265F), because heavier strokes fill in their details.
+- The Math Script-style Alternates (`ssty`), because they are already drawn for small sizes.
+- The shade glyphs '░' '▒' '▓' (U+2591 to U+2593) are the same overall size as the full block '█' (U+2588), but the dots themselves are drawn at a similar size, i.e. not made heavier, and the proportions black are the same as in Lisnoti.
