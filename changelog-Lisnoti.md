@@ -10,8 +10,6 @@
 
 - [*Next release*] Consider adding small serifs to '∑' (N-ary Summation, U+2211), and propagating this to other glyphs based on it.
 
-- [*Next release*] Consider (yet again) redrawing 'α' (Greek Small Letter Alpha, U+03B1) for improved clarity and aesthetics.
-
 - [*Long term -- not an immediate priority*] Consider creating a variable weight version of Lisnoti. (There is a variable weight version of Noto Sans, but not of Noto Sans Math.)
 
 - [*Retained as a future option*] Consider conventional text ligatures (or an equivalent).
@@ -28,6 +26,25 @@
     - Consider glyph substitution that retains the same width and has only subtle changes:
         - Substitute the standard 'f' glyph for one with a *curtailed top* when it is followed by a glyph it gets too close to, i.e. 'b', 'h', 'i', 'j', 'k', 'l'. This affects 'fb', 'fh', 'fi', 'fj', 'fk', 'fl'.
         - Substitute the standard glyphs with crosses, i.e. 'f' and 't', for ones with a *curtailed right cross* when followed by a glyph with a cross. This affects 'ff', 'ft', 'tf', 'tt'.
+
+## [2.008] - 2026-12-04
+
+### Changed
+
+- 'α' (Greek Small Letter Alpha, U+03B1) has been redrawn to be more consistent with other Lisnoti small Greek letters. This is a stylistic tweak -- the glyph continues to be a cursive/traditional Greek alpha (as opposed to the small Latin single-storey 'a' style used by Noto Sans). In the previous version, the Italic and Bold Italic glyphs were slanted versions of the upright ones but now they're composed individually, which means they are about 10% narrower.
+
+- Script glyph weights now follow a single rule in all four faces: a script glyph set at `size` of the text gets a stem of `1 - k (1 - size)` of the text stem, with k = 44% for Regular and Italic and k = 70% for Bold and Bold Italic.
+    - The Unicode superscripts and subscripts (and the `sups` and `subs` glyphs) are all derived from the full-sized glyph of the same face, at 60% size. (60% scaling is unchanged.) Their stems go from 65% of the text stem to 82% (Regular, Italic) and 72% (Bold, Bold Italic).
+    - This includes the signs, brackets and ordinals, e.g. '⁺', '⁽', 'ª', which were previously scaled and positioned separately.
+    - Subscripts are the superscript glyphs moved down (as has always been the case for Lisnoti).
+    - The Math Script-style Alternates (`ssty`) in Regular and Bold follow the same rule: 87% and 81% of the text stem in Regular, 79% and 70% in Bold.
+    - Fractions, e.g. '½', and the `numr` and `dnom` figures are built from the superscript figures and take the new weight.
+
+- The dot in the script versions of the dotted zero is now adjusted so that the space inside the zero is shared between the white and the dot in the same proportions as the full-sized zero. (Previously the dot nearly filled the Bold script zero.)
+
+### Fixed
+
+- Italic 'n' (Latin Small Letter N, U+006E) and 'η' (Greek Small Letter Eta, U+03B7) had stems of 95 units where 'h', 'm' etc. have 88. They are now built from the left of the 'm' and the right of the 'h'. They feed directly into the maths italic '𝑛' (U+1D45B) and '𝜂' (U+1D702).
 
 
 ## [2.007] - 2026-12-02

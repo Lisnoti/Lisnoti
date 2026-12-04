@@ -25,9 +25,9 @@ The latest versions are as follows:
 
 | Font family | Folder | Latest version | Latest release date | Changelog |
 |:---|:---|---:|:---:|:---|
-| Lisnoti | `font-Lisnoti` | 2.007 | 2026-12-02 | [changelog-Lisnoti.md](changelog-Lisnoti.md) |
-| Lisnoti Code | `font-LisnotiCode` | 0.904 | 2026-12-02 | [changelog-LisnotiCode.md](changelog-LisnotiCode.md) |
-| Lisnoti Caption | `font-LisnotiCaption` | 2.007 | 2026-12-02 | [changelog-LisnotiCaption.md](changelog-LisnotiCaption.md) |
+| Lisnoti | `font-Lisnoti` | 2.008 | 2026-12-04 | [changelog-Lisnoti.md](changelog-Lisnoti.md) |
+| Lisnoti Code | `font-LisnotiCode` | 0.905 | 2026-12-04 | [changelog-LisnotiCode.md](changelog-LisnotiCode.md) |
+| Lisnoti Caption | `font-LisnotiCaption` | 2.008 | 2026-12-04 | [changelog-LisnotiCaption.md](changelog-LisnotiCaption.md) |
 
 ## Get Lisnoti
 
@@ -231,7 +231,7 @@ Please report bugs using
 
     - examples: <picture><source media="(prefers-color-scheme: dark)" srcset="glyph-images/scripts-example-dark.svg"><img alt="x² + y² = r², f⁽ⁿ⁾(x), aᵢⱼ, H₂O, xₙ₊₁" src="glyph-images/scripts-example.svg" height="19"></picture>
     - superscript: <picture><source media="(prefers-color-scheme: dark)" srcset="glyph-images/superscript-dark.svg"><img alt="x⁰¹²³⁴⁵⁶⁷⁸⁹⁽⁾⁺⁻ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖ𐞥ʳˢᵗᵘᵛʷˣʸᶻᴬᴮꟲᴰᴱꟳᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾꟴᴿᵀᵁⱽᵂx" src="glyph-images/superscript.svg" height="15"></picture>
-    - subscript: <picture><source media="(prefers-color-scheme: dark)" srcset="glyph-images/subscript-dark.svg"><img alt="x₀₁₂₃₄₅₆₇₈₉₍₎₊₋ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥ₝ₓ₞₟x" src="glyph-images/subscript.svg" height="14"></picture>
+    - subscript: <picture><source media="(prefers-color-scheme: dark)" srcset="glyph-images/subscript-dark.svg"><img alt="x₀₁₂₃₄₅₆₇₈₉₍₎₊₋ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥ₝ₓ₞₟x" src="glyph-images/subscript.svg" height="13"></picture>
 
 1. A selection of useful symbols, including
 

@@ -6,6 +6,16 @@
 > The glyphs in this changelog are shown in the *local display font*, which
 > means that *they may not look like the actual Lisnoti Code version*.
 
+## [0.905] - 2026-12-04
+
+### Changed
+
+- Inherited from the [Lisnoti 2.008 update](changelog-Lisnoti.md#2008---2026-12-04):
+    - 'α' (Greek Small Letter Alpha, U+03B1) has been redrawn to be more consistent with other Lisnoti small Greek letters, with the accented forms and the maths alphas derived.
+    - Unicode superscripts and subscripts (and the `sups` and `subs` glyphs) are derived from the full-sized glyph of the same face, and now have heavier stems: 82% of the text stem in Regular and Italic and 72% in Bold and Bold Italic (vs 65% before).
+    - The dot in the script versions of the dotted zero has been adjusted so that it no longer nearly fills the zero in Bold.
+    - Italic 'n' (U+006E) and 'η' (U+03B7) were rebuilt from the 'm' and the 'h' so that their stems match.
+
 ## [0.904] - 2026-12-02
 
 ### Changed

@@ -6,6 +6,18 @@
 
 Lisnoti Caption takes its version number from the version of Lisnoti it is made from.
 
+
+## [2.008] - 2026-12-04
+
+### Changed
+
+- Derived from [Lisnoti 2.008](changelog-Lisnoti.md#2008---2026-12-04), which means it has
+    - the redrawn 'α' (U+03B1),
+    - the new script glyph weights,
+    - the resized dot in the script zeros, and
+    - the rebuilt Italic 'n' and 'η'.
+
+
 ## [2.007] - 2026-12-02
 
 ### Added
