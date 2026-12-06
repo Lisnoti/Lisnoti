@@ -68,10 +68,10 @@ Either way, leave `lisnoti.css` in the folder with its font files.[^paths]
 
 [^paths]: The font file names inside `lisnoti.css` are relative to that file, so the fonts are found wherever your own CSS lives. Pasting the `@font-face` rules into your own stylesheet also works, and saves a request, but then the names are relative to *your* file and have to be repointed at the folder.
 
-`lisnoti.css` serves the font by subset: Latin letters plus common characters, Greek, Cyrillic, maths symbols and so on are separate files, and a page fetches only the subsets for the characters it uses. A page of English text fetches about 34&#xA0;KB for each font weight, and the maths and symbol subsets only as and when needed.
+`lisnoti.css` serves the font by subset: Latin letters plus common characters, Greek, Cyrillic, maths symbols and so on are separate files, and a page fetches only the subsets for the characters it uses. A page of English text fetches about 50&#xA0;KiB for each font weight, and the maths and symbol subsets only as and when needed.
 
 > [!NOTE]
-> If you would rather have one file per style (about 425&#xA0;KB each), or your page sets decomposed phonetic text (a base letter followed by a combining mark, which needs both to come from one file), use [Lisnoti-woff2-monolithic.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-Lisnoti/Lisnoti-woff2-monolithic.zip) instead and link its `lisnoti-monolithic.css`.
+> If you would rather have one file per style (about 0.5&#xA0;MiB each), or your page sets decomposed phonetic text (a base letter followed by a combining mark, which needs both to come from one file), use [Lisnoti-woff2-monolithic.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-Lisnoti/Lisnoti-woff2-monolithic.zip) instead and link its `lisnoti-monolithic.css`.
 
 ### 3. Website &ndash; fonts served by lisnoti.com
 
