@@ -7,6 +7,15 @@
 Lisnoti Caption takes its version number from the version of Lisnoti it is made from.
 
 
+## [2.009] - 2026-12-06
+
+### Changed
+
+- Derived from [Lisnoti 2.009](changelog-Lisnoti.md#2009---2026-12-06), which means it has
+    - `SubscriptBaselineDropMin` set to 165, and
+    - the `MATH` table, OpenType `math` script declaration and Math Script-style Alternates (`ssty`) restored to Italic and Bold Italic.
+
+
 ## [2.008] - 2026-12-04
 
 ### Changed

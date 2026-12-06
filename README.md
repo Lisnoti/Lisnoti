@@ -25,9 +25,9 @@ The latest versions are as follows:
 
 | Font family | Folder | Latest version | Latest release date | Changelog |
 |:---|:---|---:|:---:|:---|
-| Lisnoti | `font-Lisnoti` | 2.008 | 2026-12-04 | [changelog-Lisnoti.md](changelog-Lisnoti.md) |
+| Lisnoti | `font-Lisnoti` | 2.009 | 2026-12-06 | [changelog-Lisnoti.md](changelog-Lisnoti.md) |
 | Lisnoti Code | `font-LisnotiCode` | 0.905 | 2026-12-04 | [changelog-LisnotiCode.md](changelog-LisnotiCode.md) |
-| Lisnoti Caption | `font-LisnotiCaption` | 2.008 | 2026-12-04 | [changelog-LisnotiCaption.md](changelog-LisnotiCaption.md) |
+| Lisnoti Caption | `font-LisnotiCaption` | 2.009 | 2026-12-06 | [changelog-LisnotiCaption.md](changelog-LisnotiCaption.md) |
 
 ## Get Lisnoti
 

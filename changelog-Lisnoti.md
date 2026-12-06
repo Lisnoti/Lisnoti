@@ -27,6 +27,21 @@
         - Substitute the standard 'f' glyph for one with a *curtailed top* when it is followed by a glyph it gets too close to, i.e. 'b', 'h', 'i', 'j', 'k', 'l'. This affects 'fb', 'fh', 'fi', 'fj', 'fk', 'fl'.
         - Substitute the standard glyphs with crosses, i.e. 'f' and 't', for ones with a *curtailed right cross* when followed by a glyph with a cross. This affects 'ff', 'ft', 'tf', 'tt'.
 
+## [2.009] - 2026-12-06
+
+### Changed
+
+- The OpenType parameter `SubscriptBaselineDropMin` has been set to 165 vs −30 in Lisnoti 2.004 to 2.008 and 140 in Noto Sans Math.
+    - The −30 introduced in 2.004 was intended to fix uneven subscript positioning in web browser MathML rendering. For instance, the subscript '0' in 'μ₀' was being placed lower than the one in 'ε₀'. I didn't appreciate that this change would also affect subscript placement on the likes of an integral sign until pointed out by [apoorvpotnis](https://github.com/Lisnoti/Lisnoti/issues/14). 
+    - 2.009 restores Noto Sans Math-like subscript placement by setting the value of `SubscriptBaselineDropMin` to 165. This is Noto Sans Math's 140 scaled up to allow for Lisnoti's larger script size. 
+    - This change does mean that the uneven subscript placement in web browser MathML returns, but the larger script size introduced in 2.007 resulted in subscripts sitting lower, which mitigates the effect by nearly half. 
+    - For avoidance of doubt, subscripts on single letters are unchanged in LuaLaTeX, XeLaTeX and Word.
+
+### Fixed
+
+- The `MATH` table, OpenType `math` script declaration and Math Script-style Alternates (`ssty`) have been restored to Italic and Bold Italic. I dropped them in 2.007 because I didn't think anything used them, but [lucamonaco035-wq](https://github.com/Lisnoti/Lisnoti/issues/15) reports that Typst requires them to set an equation inside italic text. These changes make Italic and Bold Italic about 25% larger than in 2.008.
+
+
 ## [2.008] - 2026-12-04
 
 ### Changed
