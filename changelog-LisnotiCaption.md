@@ -7,6 +7,15 @@
 Lisnoti Caption takes its version number from the version of Lisnoti it is made from.
 
 
+## [2.010] - 2026-12-07
+
+### Changed
+
+- Derived from [Lisnoti 2.010](changelog-Lisnoti.md#2010---2026-12-07), which means it has
+    - stretched glyphs built from parts, e.g. '|' and '→', coming out at the size requested, and
+    - '⦃' (Left White Curly Bracket, U+2983) no longer filling in its notch or kinking at its curled ends when stretched tight.
+
+
 ## [2.009] - 2026-12-06
 
 ### Changed

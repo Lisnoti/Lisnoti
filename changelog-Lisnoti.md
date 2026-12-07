@@ -13,7 +13,7 @@
 - [*Long term -- not an immediate priority*] Consider creating a variable weight version of Lisnoti. (There is a variable weight version of Noto Sans, but not of Noto Sans Math.)
 
 - [*Retained as a future option*] Consider conventional text ligatures (or an equivalent).
-    - I'm unconvinced that standard text ligatures make sense for Lisnoti -- 
+    - I'm unconvinced that standard text ligatures make sense for Lisnoti --
         there are no serious collisions and many conventional ligature styles look affected to my eye.
         Yes, ligatures could save a little bit of space, but
         (a) I think the gain marginal and
@@ -27,14 +27,24 @@
         - Substitute the standard 'f' glyph for one with a *curtailed top* when it is followed by a glyph it gets too close to, i.e. 'b', 'h', 'i', 'j', 'k', 'l'. This affects 'fb', 'fh', 'fi', 'fj', 'fk', 'fl'.
         - Substitute the standard glyphs with crosses, i.e. 'f' and 't', for ones with a *curtailed right cross* when followed by a glyph with a cross. This affects 'ff', 'ft', 'tf', 'tt'.
 
+
+## [2.010] - 2026-12-07
+
+### Fixed
+
+- Stretched glyphs built from parts, e.g. '|', '‖', '⌈', '⌉', '⌊', '⌋', '⦀', '←', '→' and the combining overlines and underlines, now come out at the size requested. In the `MATH` table, the repeating part of each of these had a connector length of 0 at one end, inherited from Noto Sans Math 3.000, so two copies of it couldn't overlap. [lucamonaco035-wq](https://github.com/Lisnoti/Lisnoti/issues/16) reports that Typst warns about this, and that a stretched arrow could come out up to 1.2em short. Both ends of each repeating part now have the same connector length.
+
+- When stretched tight, '⦃' (Left White Curly Bracket, U+2983) could previously fill in the notch at the middle of the bracket and push a corner out of each curled end. This was inherited from Noto Sans Math 3.000. It now uses the connector lengths of '⦄' (Right White Curly Bracket, U+2984), which are correct in Noto Sans Math.
+
+
 ## [2.009] - 2026-12-06
 
 ### Changed
 
 - The OpenType parameter `SubscriptBaselineDropMin` has been set to 165 vs −30 in Lisnoti 2.004 to 2.008 and 140 in Noto Sans Math.
-    - The −30 introduced in 2.004 was intended to fix uneven subscript positioning in web browser MathML rendering. For instance, the subscript '0' in 'μ₀' was being placed lower than the one in 'ε₀'. I didn't appreciate that this change would also affect subscript placement on the likes of an integral sign until pointed out by [apoorvpotnis](https://github.com/Lisnoti/Lisnoti/issues/14). 
-    - 2.009 restores Noto Sans Math-like subscript placement by setting the value of `SubscriptBaselineDropMin` to 165. This is Noto Sans Math's 140 scaled up to allow for Lisnoti's larger script size. 
-    - This change does mean that the uneven subscript placement in web browser MathML returns, but the larger script size introduced in 2.007 resulted in subscripts sitting lower, which mitigates the effect by nearly half. 
+    - The −30 introduced in 2.004 was intended to fix uneven subscript positioning in web browser MathML rendering. For instance, the subscript '0' in 'μ₀' was being placed lower than the one in 'ε₀'. I didn't appreciate that this change would also affect subscript placement on the likes of an integral sign until pointed out by [apoorvpotnis](https://github.com/Lisnoti/Lisnoti/issues/14).
+    - 2.009 restores Noto Sans Math-like subscript placement by setting the value of `SubscriptBaselineDropMin` to 165. This is Noto Sans Math's 140 scaled up to allow for Lisnoti's larger script size.
+    - This change does mean that the uneven subscript placement in web browser MathML returns, but the larger script size introduced in 2.007 resulted in subscripts sitting lower, which mitigates the effect by nearly half.
     - For avoidance of doubt, subscripts on single letters are unchanged in LuaLaTeX, XeLaTeX and Word.
 
 ### Fixed
