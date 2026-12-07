@@ -5,10 +5,10 @@
 > 
 > For an introduction to the fonts and a chance to try them out go to the [**lisnoti.com**](https://lisnoti.com/) website.
 
-<p><img src="images/lisnoti-card.svg" alt="Lisnoti font card" width="210"> <img src="images/lisnoti-code-card.svg" alt="Lisnoti Code font card" width="210"></p>
-
 **Lisnoti** (/lɪzˈnəʊtiː/) is a proportional sans serif font designed for general use
 but with particular consideration given to making it work consistently in maths, science and actuarial contexts. In addition, Lisnoti includes an OpenType `MATH` table, so it can be loaded by `unicode-math` in LuaLaTeX and used for equations in Microsoft Word.
+
+<p><img src="images/lisnoti-card.svg" alt="Lisnoti font card" width="210"> <img src="images/lisnoti-code-card.svg" alt="Lisnoti Code font card" width="210"></p>
 
 The initial driver for Lisnoti was the lack of a suitable *proportional* font for writing computer code. While I have used Lisnoti itself as a coding font for a number of years, coding-specific fonts can improve the experience by using ligatures. For this reason, a dedicated **Lisnoti Code** font also exists &ndash; see [below](#lisnoti-code).
 
