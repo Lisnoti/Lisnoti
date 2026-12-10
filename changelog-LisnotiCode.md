@@ -6,6 +6,19 @@
 > The glyphs in this changelog are shown in the *local display font*, which
 > means that *they may not look like the actual Lisnoti Code version*.
 
+## [0.906] - 2026-12-10
+
+### Changed
+
+- Inherited from the [Lisnoti 2.011 update](changelog-Lisnoti.md#2011---2026-12-10):
+    - The letter-like maths letters, e.g. 'ℋ' (U+210B) and 'ℝ' (U+211D), are now the Noto Sans Math glyphs in all four faces, and take the bold weight in Bold and Bold Italic.
+    - '·' (Middle Dot, U+00B7) has been reverted to the smaller Noto Sans version.
+    - In Bold and Bold Italic, the maths letters now stand on the baseline and match the x-height and cap height of the bold text letters.
+    - In Bold and Bold Italic, fraktur '𝔄' (U+1D504) is no longer hollow.
+    - '𝚲' (U+1D6B2), '𝝠' (U+1D760) and '🞫' (U+1F7AB) are evenly spaced.
+- For avoidance of doubt, Lisnoti 2.011's 'Straight integrals' stylistic set is not carried over: it is aimed at maths typesetting, not writing code. `ss02` remains 'Short hyphen', and the integral signs themselves, e.g. '∫' (U+222B), remain in the font in their slanted form.
+
+
 ## [0.905] - 2026-12-04
 
 ### Changed

@@ -28,6 +28,33 @@
         - Substitute the standard glyphs with crosses, i.e. 'f' and 't', for ones with a *curtailed right cross* when followed by a glyph with a cross. This affects 'ff', 'ft', 'tf', 'tt'.
 
 
+## [2.011] - 2026-12-10
+
+### Added
+
+- Upright integral signs have been added as stylistic set `ss02` ('Straight integrals') as an alternative to the default slanted integrals on the basis that both styles are common.
+    - Although Noto Sans Math 3.000 contains an upright integral stylistic set, the display versions are unusually narrow both in terms of stroke and overall glyph, and so they have been redrawn for Lisnoti to be consistent with the slanted variant.
+    - The set covers '∫' to '∳' (U+222B to U+2233) and '⨋' to '⨜' (U+2A0B to U+2A1C) in all four faces, with their display sizes, script sizes and mirrored forms.
+    - '⨋' (Summation with Integral, U+2A0B) has an upright display size, which Noto Sans Math doesn't draw.
+
+### Changed
+
+- The 33 letter-like maths letters in the Letterlike Symbols block, e.g. 'ℂ' (U+2102), 'ℋ' (U+210B), 'ℜ' (U+211C), 'ℝ' (U+211D) and 'ⅆ' (U+2146), are now the Noto Sans Math glyphs in all four faces. Previously they were the Noto Sans glyphs, which meant that
+    - script 'ℋ' (U+210B) and fraktur 'ℜ' (U+211C) were drawn differently from their neighbours in the script and fraktur alphabets, e.g. '𝒢' (U+1D4A2) and '𝔔' (U+1D514),
+    - they had the same weight in Bold and Bold Italic as in Regular, and
+    - Italic and Bold Italic drew some of them, e.g. 'ℊ' (U+210A) and 'ℛ' (U+211B), differently from Regular and Bold.
+
+- '·' (Middle Dot, U+00B7) has been reverted from Lisnoti's 125% enlarged version (dating from 1.x) to the Noto Sans glyph in all four faces.
+
+### Fixed
+
+- In Bold and Bold Italic, the maths letters made by thickening the Noto Sans Math glyphs (most of U+1D400 to U+1D7FF) sat 14 units below the baseline and stood 14 units too tall. They now stand on the baseline and match the x-height and cap height of the bold text letters.
+
+- In Bold and Bold Italic, fraktur '𝔄' (U+1D504) was hollow -- it is now solid.
+
+- A few glyphs inherited from Noto Sans Math that should be symmetric had more space on one side than the other. Fixing this to be symmetric means that '𝚲' (U+1D6B2) and '𝝠' (U+1D760) go from 655 units wide to 635, and '🞫' (U+1F7AB) from 600 to 700.
+
+
 ## [2.010] - 2026-12-07
 
 ### Fixed

@@ -7,6 +7,19 @@
 Lisnoti Caption takes its version number from the version of Lisnoti it is made from.
 
 
+## [2.011] - 2026-12-10
+
+### Changed
+
+- Derived from [Lisnoti 2.011](changelog-Lisnoti.md#2011---2026-12-10), which means it has
+    - upright integral signs as stylistic set `ss02` ('Straight integrals'),
+    - the letter-like maths letters, e.g. 'ℋ' (U+210B) and 'ℝ' (U+211D), taken from Noto Sans Math,
+    - '·' (Middle Dot, U+00B7) reverted to the smaller Noto Sans version,
+    - the bold maths letters standing on the baseline,
+    - a solid bold fraktur '𝔄' (U+1D504), and
+    - even spacing on '𝚲' (U+1D6B2), '𝝠' (U+1D760) and '🞫' (U+1F7AB).
+
+
 ## [2.010] - 2026-12-07
 
 ### Changed

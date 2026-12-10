@@ -118,6 +118,7 @@ Notes:
 - If you use `amsmath`, load it *before* `unicode-math`.
 - The `[version=bold]` line makes `\boldmath` and `\mathversion{bold}` work.
 - The `[range=\mathcal, StylisticSet=1]` line ensures standard behaviour for `\mathcal`, i.e. calligraphic capitals.
+- For upright integral signs, add `StylisticSet=2` to the first two `\setmathfont` lines, i.e. `\setmathfont{Lisnoti}[StylisticSet=2]` and `\setmathfont{Lisnoti Bold}[version=bold, StylisticSet=2]`.
 - The order of the `\setmathfont` lines matters &ndash; the `\mathcal, StylisticSet` line *must* follow the bold version line.
 
 > You can also simply install the fonts as in [1 above](#1-install-it). In that case use `\setmainfont{Lisnoti}` and `\setsansfont{Lisnoti}` in place of `\usepackage{lisnoti}`. Lisnoti Caption is then not used.
@@ -223,6 +224,11 @@ Please report bugs using
     - other: <picture><source media="(prefers-color-scheme: dark)" srcset="glyph-images/ops-other-dark.svg"><img alt="∫ ∂ √ Δ ∇ ∀ ∃" src="glyph-images/ops-other.svg" height="19"></picture>
 
 1. An OpenType `MATH` table, so Lisnoti can be chosen as the equation font in Word[^word-issues] and loaded by `unicode-math` in LuaLaTeX: fractions, radicals, big operators with limits, stretchy brackets and accents are all set from the font's own data.
+
+1. A choice of integral signs. The integrals slant by default, and upright ones are available as stylistic set `ss02` ('Straight integrals'). The set covers '∫' to '∳' (U+222B to U+2233) and '⨋' to '⨜' (U+2A0B to U+2A1C) in all four faces, at text, display and script sizes.
+
+    - In LaTeX, add `StylisticSet=2` to the `\setmathfont` lines, e.g. `\setmathfont{Lisnoti}[StylisticSet=2]`.
+    - In Typst, use `#show math.equation: set text(font: "Lisnoti", stylistic-set: 2)`.
 
 1. Greek and Cyrillic letters &ndash; maths and logic make frequent use of Greek letters and occasionally Cyrillic ones too.
 
