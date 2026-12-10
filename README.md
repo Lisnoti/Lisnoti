@@ -114,14 +114,16 @@ Notes:
 - `\usepackage{lisnoti}` sets Lisnoti as the main and sans serif font. Text smaller than 9.5 point, such as footnotes, is set in Lisnoti Caption.
 - In a 12 point document footnotes are 10 point, so use `\usepackage[caption=10.5]{lisnoti}`.
 - `\usepackage[nocaption]{lisnoti}` sets Lisnoti at every size.
-- Maths is always set in Lisnoti, including in footnotes.
+- Math is always set in Lisnoti, including in footnotes.
 - If you use `amsmath`, load it *before* `unicode-math`.
 - The `[version=bold]` line makes `\boldmath` and `\mathversion{bold}` work.
 - The `[range=\mathcal, StylisticSet=1]` line ensures standard behaviour for `\mathcal`, i.e. calligraphic capitals.
-- For upright integral signs, add `StylisticSet=2` to the first two `\setmathfont` lines, i.e. `\setmathfont{Lisnoti}[StylisticSet=2]` and `\setmathfont{Lisnoti Bold}[version=bold, StylisticSet=2]`.
 - The order of the `\setmathfont` lines matters &ndash; the `\mathcal, StylisticSet` line *must* follow the bold version line.
+- For upright integral signs in place of the default slanted ones, add `StylisticSet=2` to the first two `\setmathfont` lines, i.e. `\setmathfont{Lisnoti}[StylisticSet=2]` and `\setmathfont{Lisnoti Bold}[version=bold, StylisticSet=2]`.
 
 > You can also simply install the fonts as in [1 above](#1-install-it). In that case use `\setmainfont{Lisnoti}` and `\setsansfont{Lisnoti}` in place of `\usepackage{lisnoti}`. Lisnoti Caption is then not used.
+
+Lisnoti Caption is a version of Lisnoti for footnotes and other small text. Its strokes are a little heavier and its letters a little wider and further apart, which means its weight looks consistent with the larger text around it.
 
 See [lisnoti.pdf](https://mirrors.ctan.org/fonts/lisnoti/lisnoti.pdf) for a specimen and more detail.
 
