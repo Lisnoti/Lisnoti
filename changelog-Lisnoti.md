@@ -8,6 +8,21 @@
 
 ## [Unreleased]
 
+- [*Next release*] Fix the stretched integral signs, i.e. the forms assembled from parts when an integral is made taller than its display size. Affects '∫', '∬', '∭' and '⨌' (U+222B, U+222C, U+222D and U+2A0C).
+    - The parts are Noto Sans Math's and are too thin: their stems have the weight of the text size rather than the display size, their hooks are narrow, and the stems of the multiple integrals are closer together than in the display size.
+    - This applies both to the default slanted integrals (whose stretched forms are upright) and to the upright integrals of stylistic set `ss02`.
+    - It shows only when a document asks for a stretched integral, e.g. `stretch` or `lr` in Typst.
+    - Plan: draw one set of upright parts, cut from the upright display integral of `ss02`, and use it for both the default and `ss02`. The stem weight and the spacing of the multiple integrals are already the same in the two display sizes.
+    - Leave '⌠', '⎮' and '⌡' (U+2320, U+23AE and U+2321) as they are, since they are characters in their own right, and give '∫' its own parts as '∬', '∭' and '⨌' already have.
+
+- [*Next release*] Fix the spacing of the text-size multiple integrals in stylistic set `ss02`. Affects '∬', '∭' and '⨌' (U+222C, U+222D and U+2A0C).
+    - The text sizes are Noto Sans Math's and their stems are closer together than in the default slanted integrals: 259 units apart against 339.
+    - The display sizes were given the slanted spacing in 2.011; the text sizes were missed.
+
+- [*Next release*] Fix the maths web fonts (`Lisnoti-*-math.woff2`) so that they carry the display sizes of the upright integrals of stylistic set `ss02`.
+    - They carry the upright text sizes but not their display sizes, italic corrections or stretched forms, so a web page that turns on `ss02` gets text-size integrals in displayed equations.
+    - The default slanted integrals are complete in the same files.
+
 - [*Next release*] Consider adding small serifs to '∑' (N-ary Summation, U+2211), and propagating this to other glyphs based on it.
 
 - [*Long term -- not an immediate priority*] Consider creating a variable weight version of Lisnoti. (There is a variable weight version of Noto Sans, but not of Noto Sans Math.)

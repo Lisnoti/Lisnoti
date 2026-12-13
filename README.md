@@ -34,16 +34,16 @@ There are four ways to use Lisnoti.
 
 ### 1. Install it
 
-To get Lisnoti to work on your computer, download [Lisnoti-ttf.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-Lisnoti/Lisnoti-ttf.zip), unzip it and install the four `.ttf` files in the usual way for your operating system:
+To get Lisnoti to work on your computer, download [Lisnoti-ttf.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/Lisnoti-ttf.zip), unzip it and install the four `.ttf` files in the usual way for your operating system:
 
 - Windows: select the font files, right-click and choose *Install*.
 - Mac: open the font files in Font Book.
 
-For Lisnoti Code and Lisnoti Caption, download [LisnotiCode-ttf.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-LisnotiCode/LisnotiCode-ttf.zip) or [LisnotiCaption-ttf.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-LisnotiCaption/LisnotiCaption-ttf.zip) instead.
+For Lisnoti Code and Lisnoti Caption, download [LisnotiCode-ttf.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCode-ttf.zip) or [LisnotiCaption-ttf.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCaption-ttf.zip) instead.
 
 ### 2. Website &ndash; fonts served by your own site
 
-Download [Lisnoti-woff2.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-Lisnoti/Lisnoti-woff2.zip), copy the folder into your site, link its stylesheet, and name the font in your CSS:
+Download [Lisnoti-woff2.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/Lisnoti-woff2.zip), copy the folder into your site, link its stylesheet, and name the font in your CSS:
 
 ```html
 <link rel="stylesheet" href="/Lisnoti-woff2/lisnoti.css">
@@ -70,7 +70,7 @@ Either way, leave `lisnoti.css` in the folder with its font files.[^paths]
 `lisnoti.css` serves the font by subset: Latin letters plus common characters, Greek, Cyrillic, maths symbols and so on are separate files, and a page fetches only the subsets for the characters it uses. A page of English text fetches about 50&#xA0;KiB for each font weight, and the maths and symbol subsets only as and when needed.
 
 > [!NOTE]
-> If you would rather have one file per style (about 0.5&#xA0;MiB each), or your page sets decomposed phonetic text (a base letter followed by a combining mark, which needs both to come from one file), use [Lisnoti-woff2-monolithic.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-Lisnoti/Lisnoti-woff2-monolithic.zip) instead and link its `lisnoti-monolithic.css`.
+> If you would rather have one file per style (about 0.5&#xA0;MiB each), or your page sets decomposed phonetic text (a base letter followed by a combining mark, which needs both to come from one file), use [Lisnoti-woff2-monolithic.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/Lisnoti-woff2-monolithic.zip) instead and link its `lisnoti-monolithic.css`.
 
 ### 3. Website &ndash; fonts served by lisnoti.com
 
@@ -129,7 +129,7 @@ See [lisnoti.pdf](https://mirrors.ctan.org/fonts/lisnoti/lisnoti.pdf) for a spec
 
 ## Guide to this repo
 
-Each font family has its own folder (beginning `font-`), and within that folder, each font file format has its own folder and zip file (for easy download).
+Each font family has its own folder (beginning `font-`), and within that folder, each font file format has its own folder. For easy download, each of these folders is also attached as a zip file to the [latest release](https://github.com/Lisnoti/Lisnoti/releases/latest).
 
 <table>
 <thead>
@@ -289,8 +289,8 @@ Please report bugs using
 **Lisnoti Code NL** is the same font with no ligatures, for applications that cannot turn them off. It keeps the spaces, the hyphen and the box drawing, and every character has the same width as in Lisnoti Code.
 
 Getting Lisnoti Code is similar to [getting Lisnoti](#get-lisnoti):
-- To install it, download [LisnotiCode-ttf.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-LisnotiCode/LisnotiCode-ttf.zip). For Lisnoti Code NL, download [LisnotiCodeNL-ttf.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-LisnotiCode/LisnotiCodeNL-ttf.zip). The two can be installed side by side.
-- For a website, download [LisnotiCode-woff2.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-LisnotiCode/LisnotiCode-woff2.zip) and link its stylesheet:
+- To install it, download [LisnotiCode-ttf.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCode-ttf.zip). For Lisnoti Code NL, download [LisnotiCodeNL-ttf.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCodeNL-ttf.zip). The two can be installed side by side.
+- For a website, download [LisnotiCode-woff2.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCode-woff2.zip) and link its stylesheet:
 
     ```html
     <link rel="stylesheet" href="/LisnotiCode-woff2/lisnoti-code.css">
@@ -300,7 +300,7 @@ Getting Lisnoti Code is similar to [getting Lisnoti](#get-lisnoti):
     code, pre { font-family: 'Lisnoti Code', monospace; }
     ```
 
-    For one file per style, use [LisnotiCode-woff2-monolithic.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-LisnotiCode/LisnotiCode-woff2-monolithic.zip) instead and link its `lisnoti-code-monolithic.css`.
+    For one file per style, use [LisnotiCode-woff2-monolithic.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCode-woff2-monolithic.zip) instead and link its `lisnoti-code-monolithic.css`.
 
 ### Choosing Lisnoti Code features
 

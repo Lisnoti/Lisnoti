@@ -52,7 +52,7 @@
 
 ### Added
 
-- Lisnoti Code NL, the same font with no ligatures, for applications that cannot turn them off. Every character is drawn on its own and has the same width as in Lisnoti Code. The spaces, the hyphen and the box drawing still adapt to their neighbours (`calt`), and the stylistic sets `ss01` and `ss02` remain. It is available as desktop fonts only, in [LisnotiCodeNL-ttf.zip](https://github.com/Lisnoti/Lisnoti/raw/refs/heads/main/font-LisnotiCode/LisnotiCodeNL-ttf.zip).
+- Lisnoti Code NL, the same font with no ligatures, for applications that cannot turn them off. Every character is drawn on its own and has the same width as in Lisnoti Code. The spaces, the hyphen and the box drawing still adapt to their neighbours (`calt`), and the stylistic sets `ss01` and `ss02` remain. It is available as desktop fonts only, in [LisnotiCodeNL-ttf.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCodeNL-ttf.zip).
 
 ### Changed
 
