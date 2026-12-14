@@ -7,6 +7,26 @@
 Lisnoti Caption takes its version number from the version of Lisnoti it is made from.
 
 
+## [2.012] - 2026-12-14
+
+### Added
+
+- Lisnoti Caption is now also available as web fonts (`.woff2`), in the same two forms as Lisnoti: `LisnotiCaption-woff2`, which serves the font by subset through `lisnoti-caption.css`, and `LisnotiCaption-woff2-monolithic`, which has one file per style and `lisnoti-caption-monolithic.css`. The family name in CSS is 'Lisnoti Caption'.
+
+### Changed
+
+- Derived from [Lisnoti 2.012](changelog-Lisnoti.md#2012---2026-12-14), which means it has
+    - thicker stretched integral signs, and the wider spacing of the text-size multiple integrals in stylistic set `ss02`,
+    - '≝', '≞', '≟', '⩻' and '⩼' (U+225D, U+225E, U+225F, U+2A7B and U+2A7C) built from Lisnoti's own glyphs,
+    - thirty relations and arrows moved onto the height of their group,
+    - corrected advances for '⤐' (U+2910), '⬿' (U+2B3F), the reversed primes '‵', '‶' and '‷' (U+2035 to U+2037) and, in the italics, '⸼' (U+2E3C), and
+    - '჻', '⃀' and 'Ↄ' (U+10FB, U+20C0 and U+2183) in Italic and Bold Italic.
+
+### Fixed
+
+- Doubled points and empty contours left by the thickening have been removed from the outlines. There is no visible effect.
+
+
 ## [2.011] - 2026-12-10
 
 ### Changed

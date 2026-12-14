@@ -1,32 +1,35 @@
 # READ ME
 
 > [!NOTE]
-> This repo contains the font files for [**Lisnoti**](https://lisnoti.com/), [**Lisnoti Code**](https://lisnoti.com/code/) and **Lisnoti Caption**.
+> This repo contains the font files for [**Lisnoti**](https://lisnoti.com/), **Lisnoti Caption** and [**Lisnoti Code**](https://lisnoti.com/code/).
 > 
 > For an introduction to the fonts and a chance to try them out go to the [**lisnoti.com**](https://lisnoti.com/) website.
 
-**Lisnoti** (/lɪzˈnəʊtiː/) is a proportional sans serif font designed for general use
-but with particular consideration given to making it work consistently in maths, science and actuarial contexts. In addition, Lisnoti includes an OpenType `MATH` table, so it can be loaded by `unicode-math` in LuaLaTeX and used for equations in Microsoft Word.
+The Lisnoti (/lɪzˈnəʊtiː/) font family comprises:
+
+- **Lisnoti**, a proportional sans serif font designed for **general use**
+but with particular consideration given to making it work across **maths, science and actuarial contexts**. Lisnoti includes an OpenType `MATH` table, which means it can be used for equations in **LaTeX** (via LuaLaTeX with `unicode-math`) and **Microsoft Word**.
+
+- **Lisnoti Code**, a specialised version for **writing computer code**, including ligatures to improve the experience &ndash; see the [separate section below](#lisnoti-code).
+
+- **Lisnoti Caption**, a version of Lisnoti suitable for **setting footnote text**. (It is applied automatically to footnotes in LaTeX if you use the Lisnoti CTAN package and specify `\usepackage{lisnoti}`.)
+
 
 <p><img src="images/lisnoti-card.svg" alt="Lisnoti font card" width="210"> <img src="images/lisnoti-code-card.svg" alt="Lisnoti Code font card" width="210"></p>
 
-The initial driver for Lisnoti was the lack of a suitable *proportional* font for writing computer code. While I have used Lisnoti itself as a coding font for a number of years, coding-specific fonts can improve the experience by using ligatures. For this reason, a dedicated **Lisnoti Code** font also exists &ndash; see [below](#lisnoti-code).
-
 If you're interested in why Lisnoti exists, please see [this article](https://timgord.com/2024-01/lisnoti-a-proportional-font-that-works-for-coding-too/).
 
-Lisnoti fonts are available under the [SIL Open Font Licence (OFL)](https://openfontlicense.org/) in regular, italic, bold and bold-italic variants as OpenType fonts (`.ttf`).
+The Lisnoti fonts are available under the [SIL Open Font Licence (OFL)](https://openfontlicense.org/) in regular, italic, bold and bold-italic variants as OpenType fonts (`.ttf`).
 
-Lisnoti and Lisnoti Code are also available as web fonts (`.woff2`), optionally partitioned across multiple files for web page efficiency.
-
-Lisnoti Caption is a version of Lisnoti suitable for setting footnote text. (In practice, this is specialist usage, although it will work by default in LaTeX via the Lisnoti CTAN package if the user specifies `\usepackage{lisnoti}`.)
+Lisnoti, Lisnoti Caption and Lisnoti Code are also available as web fonts (`.woff2`), optionally partitioned across multiple files for web page efficiency.
 
 The latest versions are as follows:
 
 | Font family | Folder | Latest version | Latest release date | Changelog |
 |:---|:---|---:|:---:|:---|
-| Lisnoti | `font-Lisnoti` | 2.010 | 2026-12-07 | [changelog-Lisnoti.md](changelog-Lisnoti.md) |
-| Lisnoti Code | `font-LisnotiCode` | 0.905 | 2026-12-04 | [changelog-LisnotiCode.md](changelog-LisnotiCode.md) |
-| Lisnoti Caption | `font-LisnotiCaption` | 2.010 | 2026-12-07 | [changelog-LisnotiCaption.md](changelog-LisnotiCaption.md) |
+| Lisnoti | `font-Lisnoti` | 2.012 | 2026-12-14 | [changelog-Lisnoti.md](changelog-Lisnoti.md) |
+| Lisnoti Caption | `font-LisnotiCaption` | 2.012 | 2026-12-14 | [changelog-LisnotiCaption.md](changelog-LisnotiCaption.md) |
+| Lisnoti Code | `font-LisnotiCode` | 0.907 | 2026-12-14 | [changelog-LisnotiCode.md](changelog-LisnotiCode.md) |
 
 ## Get Lisnoti
 
@@ -39,7 +42,7 @@ To get Lisnoti to work on your computer, download [Lisnoti-ttf.zip](https://gith
 - Windows: select the font files, right-click and choose *Install*.
 - Mac: open the font files in Font Book.
 
-For Lisnoti Code and Lisnoti Caption, download [LisnotiCode-ttf.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCode-ttf.zip) or [LisnotiCaption-ttf.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCaption-ttf.zip) instead.
+For Lisnoti Caption and Lisnoti Code, download [LisnotiCaption-ttf.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCaption-ttf.zip) or [LisnotiCode-ttf.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCode-ttf.zip) instead.
 
 ### 2. Website &ndash; fonts served by your own site
 
@@ -72,9 +75,23 @@ Either way, leave `lisnoti.css` in the folder with its font files.[^paths]
 > [!NOTE]
 > If you would rather have one file per style (about 0.5&#xA0;MiB each), or your page sets decomposed phonetic text (a base letter followed by a combining mark, which needs both to come from one file), use [Lisnoti-woff2-monolithic.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/Lisnoti-woff2-monolithic.zip) instead and link its `lisnoti-monolithic.css`.
 
+Lisnoti Caption works the same way. Download [LisnotiCaption-woff2.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCaption-woff2.zip), link its stylesheet as well, and name the font for your small text:
+
+```html
+<link rel="stylesheet" href="/LisnotiCaption-woff2/lisnoti-caption.css">
+```
+
+```css
+small, figcaption, .footnote { font-family: 'Lisnoti Caption', sans-serif; }
+```
+
+A browser cannot switch font by size on its own, so you choose which text is set in Lisnoti Caption. For one file per style, use [LisnotiCaption-woff2-monolithic.zip](https://github.com/Lisnoti/Lisnoti/releases/latest/download/LisnotiCaption-woff2-monolithic.zip) and its `lisnoti-caption-monolithic.css`.
+
+Lisnoti Code is also available as web fonts &ndash; see [Lisnoti Code](#lisnoti-code) below.
+
 ### 3. Website &ndash; fonts served by lisnoti.com
 
-You don't need to host the fonts locally if you don't want to &ndash; lisnoti.com can do this for you instead. An advantage of this approach is that you will always have the latest release on your site.
+You don't need to host the fonts locally if you don't want to &ndash; lisnoti.com can serve them for you instead. An advantage of this approach is that you will always have the latest release on your site.
 
 Simply point at the stylesheet on lisnoti.com instead, either from your web pages (which means they all require this link in their `<head>` section)
 
@@ -99,7 +116,7 @@ For LaTeX users, Lisnoti (together with Lisnoti Caption, but currently not Lisno
 - In TeX Live, run `tlmgr install lisnoti`.
 - In MiKTeX, open MiKTeX Console, go to *Packages*, search for lisnoti, select it and click *+*. Or, at a command prompt, run `miktex packages install lisnoti`.
 
-Note that using Lisnoti in LaTeX requires LuaLaTeX or XeLaTeX.
+Using Lisnoti in LaTeX requires LuaLaTeX or XeLaTeX.
 
 Commands:
 
@@ -154,6 +171,19 @@ Each font family has its own folder (beginning `font-`), and within that folder,
 <td align="left">One web font file per style and <code>lisnoti-monolithic.css</code></td>
 </tr>
 <tr>
+<td align="left" rowspan="3"><code>font-LisnotiCaption/</code></td>
+<td align="left"><code>LisnotiCaption-ttf/</code></td>
+<td align="left">Desktop caption font files</td>
+</tr>
+<tr>
+<td align="left"><code>LisnotiCaption-woff2/</code></td>
+<td align="left">Subset web caption font files and <code>lisnoti-caption.css</code></td>
+</tr>
+<tr>
+<td align="left"><code>LisnotiCaption-woff2-monolithic/</code></td>
+<td align="left">One web caption font file per style and <code>lisnoti-caption-monolithic.css</code></td>
+</tr>
+<tr>
 <td align="left" rowspan="4"><code>font-LisnotiCode/</code></td>
 <td align="left"><code>LisnotiCode-ttf/</code></td>
 <td align="left">Desktop coding font files</td>
@@ -191,7 +221,7 @@ Each font family has its own folder (beginning `font-`), and within that folder,
 
 ## Credit
 
-Lisnoti, Lisnoti Code and Lisnoti Caption derive from Google's admirable
+Lisnoti, Lisnoti Caption and Lisnoti Code derive from Google's admirable
 [Noto](https://fonts.google.com/noto) fonts.
 
 Lisnoti's math functionality
@@ -278,6 +308,10 @@ Please report bugs using
 
 <a id="lisnoti-code"></a>
 ## Lisnoti Code
+
+> [!TIP]
+>
+> If you're wondering whether it makes sense to use a proportional font for coding then check out the [Lisnoti Code FAQ](https://lisnoti.com/code/#faq).
 
 [**Lisnoti Code**](https://lisnoti.com/code/) is Lisnoti with specific adjustments for writing code. It retains Lisnoti's character set and drawings, drops the `MATH` table, and adds the following features:
 

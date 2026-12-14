@@ -8,21 +8,6 @@
 
 ## [Unreleased]
 
-- [*Next release*] Fix the stretched integral signs, i.e. the forms assembled from parts when an integral is made taller than its display size. Affects '∫', '∬', '∭' and '⨌' (U+222B, U+222C, U+222D and U+2A0C).
-    - The parts are Noto Sans Math's and are too thin: their stems have the weight of the text size rather than the display size, their hooks are narrow, and the stems of the multiple integrals are closer together than in the display size.
-    - This applies both to the default slanted integrals (whose stretched forms are upright) and to the upright integrals of stylistic set `ss02`.
-    - It shows only when a document asks for a stretched integral, e.g. `stretch` or `lr` in Typst.
-    - Plan: draw one set of upright parts, cut from the upright display integral of `ss02`, and use it for both the default and `ss02`. The stem weight and the spacing of the multiple integrals are already the same in the two display sizes.
-    - Leave '⌠', '⎮' and '⌡' (U+2320, U+23AE and U+2321) as they are, since they are characters in their own right, and give '∫' its own parts as '∬', '∭' and '⨌' already have.
-
-- [*Next release*] Fix the spacing of the text-size multiple integrals in stylistic set `ss02`. Affects '∬', '∭' and '⨌' (U+222C, U+222D and U+2A0C).
-    - The text sizes are Noto Sans Math's and their stems are closer together than in the default slanted integrals: 259 units apart against 339.
-    - The display sizes were given the slanted spacing in 2.011; the text sizes were missed.
-
-- [*Next release*] Fix the maths web fonts (`Lisnoti-*-math.woff2`) so that they carry the display sizes of the upright integrals of stylistic set `ss02`.
-    - They carry the upright text sizes but not their display sizes, italic corrections or stretched forms, so a web page that turns on `ss02` gets text-size integrals in displayed equations.
-    - The default slanted integrals are complete in the same files.
-
 - [*Next release*] Consider adding small serifs to '∑' (N-ary Summation, U+2211), and propagating this to other glyphs based on it.
 
 - [*Long term -- not an immediate priority*] Consider creating a variable weight version of Lisnoti. (There is a variable weight version of Noto Sans, but not of Noto Sans Math.)
@@ -41,6 +26,53 @@
     - Consider glyph substitution that retains the same width and has only subtle changes:
         - Substitute the standard 'f' glyph for one with a *curtailed top* when it is followed by a glyph it gets too close to, i.e. 'b', 'h', 'i', 'j', 'k', 'l'. This affects 'fb', 'fh', 'fi', 'fj', 'fk', 'fl'.
         - Substitute the standard glyphs with crosses, i.e. 'f' and 't', for ones with a *curtailed right cross* when followed by a glyph with a cross. This affects 'ff', 'ft', 'tf', 'tt'.
+
+
+## [2.012] - 2026-12-14
+
+### Added
+
+- Italic and Bold Italic now have '჻' (Georgian Paragraph Separator, U+10FB), '⃀' (Som Sign, U+20C0) and 'Ↄ' (Roman Numeral Reversed One Hundred, U+2183), which means that all four faces cover the same 5,769 characters. Noto Sans has no italic versions, so they are the Regular and Bold glyphs slanted.
+
+### Changed
+
+- '≝', '≞', '≟', '⩻' and '⩼' (U+225D, U+225E, U+225F, U+2A7B and U+2A7C) are now built from Lisnoti's own '=', '<', '>', '?' and letters. Previously they were the Noto Sans Math glyphs, which meant that
+    - the equals sign in '≝', '≞' and '≟' did not match Lisnoti's '=',
+    - the angle in '⩻' and '⩼' did not match Lisnoti's '<' and '>', and
+    - in Bold and Bold Italic the small letters and question mark were thickened until their parts ran together.
+
+### Fixed
+
+- The stretched integral signs, i.e. the forms assembled from parts when an integral is made taller than its display size, were too thin. Affects '∫', '∬', '∭' and '⨌' (U+222B, U+222C, U+222D and U+2A0C).
+    - The parts were Noto Sans Math's: their stems had the weight of the text size rather than the display size, their hooks were narrow, and the stems of the multiple integrals were closer together than in the display size.
+    - There is now one set of upright parts, cut from the upright display integral of stylistic set `ss02`, and it is used both for the default slanted integrals (whose stretched forms are upright) and for `ss02`.
+    - It shows only when a document asks for a stretched integral, e.g. `stretch` or `lr` in Typst.
+    - '⌠', '⎮' and '⌡' (U+2320, U+23AE and U+2321) are unchanged, since they are characters in their own right.
+
+- In stylistic set `ss02`, the stems of the text-size multiple integrals '∬', '∭', '⨌', '∯' and '∰' (U+222C, U+222D, U+2A0C, U+222F and U+2230) were closer together than in the default slanted integrals: 259 units apart against 339. The display sizes were given the slanted spacing in 2.011; the text sizes were missed.
+
+- The maths web fonts (`Lisnoti-*-math.woff2`) did not carry the display sizes, italic corrections or stretched forms of the upright integrals of stylistic set `ss02`, so a web page that turned on `ss02` got text-size integrals in displayed equations. The one-file-per-style web fonts were not affected.
+
+- Thirty relations and arrows inherited from Noto Sans Math sat at a different height from their mirror image or from the rest of their group. In each case the odd one out has been moved onto its group.
+    - '⫤', '⫥', '⟚', '⟛', '⫪' and '⫫' (U+2AE4, U+2AE5, U+27DA, U+27DB, U+2AEA and U+2AEB) are now centred on the maths axis like the other turnstiles.
+    - '⥱' (U+2971) had its arrow 88 units below the maths axis, and '⇱' (U+21F1) stood 44 units higher than '⇲' (U+21F2).
+    - The others moved by between 2 and 31 units: '↾', '≲', '≻', '≼', '≿', '⊳', '⊴', '⋝', '⋦', '⋨', '⋩', '⋬', '⩺', '⪅', '⪉', '⪕', '⪗', '⪨', '⪰', '⪲', '⪸' and '⪺'.
+
+- '⤐' (U+2910) was wider than its own advance, so it ran into its neighbours. It now has the same advance and side bearings as '⤖' (U+2916).
+
+- '⬿' (U+2B3F) now has the same advance as its mirror image '⤳' (U+2933), i.e. 1091 units rather than 1200.
+
+- The reversed primes '‵', '‶' and '‷' (U+2035, U+2036 and U+2037) now have the same advances and stroke spacing as the primes '′', '″' and '‴' (U+2032, U+2033 and U+2034) in all four faces. Previously they were up to 119 units wider (in Bold).
+
+- In Italic and Bold Italic, '⸼' (Stenographic Full Stop, U+2E3C) had no width, so it overprinted the character before it.
+
+- In Bold and Bold Italic, '🟔' (Heavy Twelve Pointed Pinwheel Star, U+1F7D4) carried an empty contour left behind by the thickening.
+
+- Internal tidying with no visible effect in most software:
+    - the 24 combining marks for symbols from Noto Sans Math, e.g. the vector arrow (U+20D7), are now recorded as marks,
+    - 45 glyphs per face whose outlines ran in the wrong direction have been turned, and doubled points removed,
+    - the point at which a maths accent attaches to the combining acute, hook above and comma below (U+0301, U+0309 and U+0326) is now consistent across the four faces, and
+    - the fonts now declare that they cover the Unicode ranges for arrows, mathematical operators, technical symbols and mathematical alphanumerics.
 
 
 ## [2.011] - 2026-12-10

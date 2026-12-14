@@ -6,6 +6,21 @@
 > The glyphs in this changelog are shown in the *local display font*, which
 > means that *they may not look like the actual Lisnoti Code version*.
 
+## [0.907] - 2026-12-14
+
+### Changed
+
+- Inherited from the [Lisnoti 2.012 update](changelog-Lisnoti.md#2012---2026-12-14):
+    - '≝', '≞', '≟', '⩻' and '⩼' (U+225D, U+225E, U+225F, U+2A7B and U+2A7C) are now built from Lisnoti's own '=', '<', '>', '?' and letters.
+    - Thirty relations and arrows, e.g. '⫤' (U+2AE4), '⥱' (U+2971) and '⇱' (U+21F1), have been moved onto the height of their mirror image or group.
+    - '⤐' (U+2910) and '⬿' (U+2B3F) have corrected advances.
+    - The reversed primes '‵', '‶' and '‷' (U+2035 to U+2037) have the same advances as the primes.
+    - In Italic and Bold Italic, '⸼' (U+2E3C) now has a width.
+    - Italic and Bold Italic now have '჻', '⃀' and 'Ↄ' (U+10FB, U+20C0 and U+2183).
+    - In Bold and Bold Italic, '🟔' (U+1F7D4) no longer carries an empty contour.
+- For avoidance of doubt, the fixes to the stretched integral signs and to stylistic set `ss02` in Lisnoti 2.012 do not apply: Lisnoti Code has no `MATH` table and its `ss02` is 'Short hyphen'.
+
+
 ## [0.906] - 2026-12-10
 
 ### Changed

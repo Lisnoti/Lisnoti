@@ -1,0 +1,41 @@
+/* Lisnoti Caption Version 2.012, one file per style.
+ * SIL Open Font License 1.1 -- https://openfontlicense.org
+ *
+ * The whole font in each style, about 570 KB a style. The subset files
+ * in LisnotiCaption-woff2 serve the same font in pieces and are the
+ * better choice for most pages; use this one if you want a single file a
+ * style, or if the page sets decomposed phonetic text, where a mark and
+ * its base have to come from one file.
+ */
+
+@font-face {
+  font-family: 'Lisnoti Caption';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(LisnotiCaption-Regular.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Lisnoti Caption';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(LisnotiCaption-Italic.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Lisnoti Caption';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(LisnotiCaption-Bold.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Lisnoti Caption';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(LisnotiCaption-BoldItalic.woff2) format('woff2');
+}
