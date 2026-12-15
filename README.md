@@ -1,7 +1,7 @@
 # READ ME
 
 > [!NOTE]
-> This repo contains the font files for [**Lisnoti**](https://lisnoti.com/), **Lisnoti Caption** and [**Lisnoti Code**](https://lisnoti.com/code/).
+> This repo contains the font files for [**Lisnoti**](https://lisnoti.com/), [**Lisnoti Caption**](https://lisnoti.com/#lisnoti-caption) and [**Lisnoti Code**](https://lisnoti.com/code/).
 > 
 > For an introduction to the fonts and a chance to try them out go to the [**lisnoti.com**](https://lisnoti.com/) website.
 
