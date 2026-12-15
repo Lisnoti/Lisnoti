@@ -8,6 +8,8 @@
 
 ## [Unreleased]
 
+- [*Next release*] The logical or sign in '⩅' (U+2A45) is malformed -- make it consistent with the logical and in '⩄' (U+A244)
+
 - [*Next release*] Consider adding small serifs to '∑' (N-ary Summation, U+2211), and propagating this to other glyphs based on it.
 
 - [*Long term -- not an immediate priority*] Consider creating a variable weight version of Lisnoti. (There is a variable weight version of Noto Sans, but not of Noto Sans Math.)

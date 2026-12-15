@@ -6,6 +6,12 @@
 > The glyphs in this changelog are shown in the *local display font*, which
 > means that *they may not look like the actual Lisnoti Code version*.
 
+## [Unreleased]
+
+- [*Next release*] To help spot these constructs in code, consider
+    - adding small spaces to '.' when surrounded by letters, e.g. in `parent.child`, and
+    - adding small spaces and maybe condensing '::' when surrounded by letters, e.g. in `parent::child` .
+
 ## [0.907] - 2026-12-14
 
 ### Changed
