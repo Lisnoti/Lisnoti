@@ -8,26 +8,24 @@
 
 ## [Unreleased]
 
-- [*Next release*] The logical or sign in '⩅' (U+2A45) is malformed -- make it consistent with the logical and in '⩄' (U+A244)
+- [*Next release*] Lengthen the prime glyphs in maths contexts.
+    - In 2.005 the script-size prime was placed higher than in Noto Sans Math, because Noto's looked too low in $f'(x)$.
+    - [lucamonaco035-wq](https://github.com/Lisnoti/Lisnoti/issues/19) pointed out that this has detached the prime for smaller letters, e.g. in $a'$.
+    - The proposed fix is to leave the upper part of the prime where it is and extend it downwards, so the new height is 313 vs old 258 and the new foot is 51 wide vs old 58 (which in effect extends the taper).
+    - This (a) looks better to the author's eye, and (b) is more consistent with other maths fonts surveyed, most of which have a prime between 300 and 345 units tall.
+    - This affects '′', '″', '‴' and '⁗' (U+2032, U+2033, U+2034 and U+2057) and the reversed primes '‵', '‶' and '‷' (U+2035, U+2036 and U+2037) when they are set as a superscript, e.g. $f'(x)$, at both script sizes and in all four faces.
+    - Review whether the text primes should be amended to match.
+    - FAOD, the placement of other superscripts is unaffected.
+
+- [*Next release*] The logical or sign in '⩅' (U+2A45) is malformed -- make it consistent with the logical and in '⩄' (U+2A44)
 
 - [*Next release*] Consider adding small serifs to '∑' (N-ary Summation, U+2211), and propagating this to other glyphs based on it.
 
 - [*Long term -- not an immediate priority*] Consider creating a variable weight version of Lisnoti. (There is a variable weight version of Noto Sans, but not of Noto Sans Math.)
 
-- [*Retained as a future option*] Consider conventional text ligatures (or an equivalent).
-    - I'm unconvinced that standard text ligatures make sense for Lisnoti --
-        there are no serious collisions and many conventional ligature styles look affected to my eye.
-        Yes, ligatures could save a little bit of space, but
-        (a) I think the gain marginal and
-        (b) not all sans serif fonts with these ligatures do make the ligatures narrower.
-    - Moderate case for: 'ff', 'ft', 'tt', 'tf' because the crosses end up very close to each other.
-    - Weak case for: 'fi', 'fl', 'ffi', 'ffl'.
-        - If you do 'fl' then I think you should do all of 'f' followed by 'bhijkl', but only Calibri actually does this.
-        - If you do 'fi' then you should probably also do 'fj' (although it's pretty unlikely to occur in practice).
-    - I find the dot on the 'i' helps me read 'fi'. 'Fee fi fo fum.' If anything, pull back the curl on the top of the 'f' in 'fi' to make the 'i' clearer.
-    - Consider glyph substitution that retains the same width and has only subtle changes:
-        - Substitute the standard 'f' glyph for one with a *curtailed top* when it is followed by a glyph it gets too close to, i.e. 'b', 'h', 'i', 'j', 'k', 'l'. This affects 'fb', 'fh', 'fi', 'fj', 'fk', 'fl'.
-        - Substitute the standard glyphs with crosses, i.e. 'f' and 't', for ones with a *curtailed right cross* when followed by a glyph with a cross. This affects 'ff', 'ft', 'tf', 'tt'.
+- [*Retained as a future option*] Consider substituting an 'f' or 't' with a curtailed right cross when it is followed by another glyph with a cross, i.e. in 'ff', 'ft', 'tf' and 'tt', because the crosses end up very close to each other (as little as 17 units apart, in Italic 'ft'). The substitute would keep the same width.
+
+- [*Retained as a future option*] The top of the 'f' touches the diaeresis in 'fï' ('ï' is U+00EF) in all four faces, as it does in Noto Sans. Consider a kerning pair or a contextual 'f' with a curtailed top, and check the other accented forms of 'i'.
 
 
 ## [2.012] - 2026-12-14
