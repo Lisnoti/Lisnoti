@@ -23,9 +23,10 @@
 
 - [*Long term -- not an immediate priority*] Consider creating a variable weight version of Lisnoti. (There is a variable weight version of Noto Sans, but not of Noto Sans Math.)
 
-- [*Retained as a future option*] Consider substituting an 'f' or 't' with a curtailed right cross when it is followed by another glyph with a cross, i.e. in 'ff', 'ft', 'tf' and 'tt', because the crosses end up very close to each other (as little as 17 units apart, in Italic 'ft'). The substitute would keep the same width.
-
-- [*Retained as a future option*] The top of the 'f' touches the diaeresis in 'fï' ('ï' is U+00EF) in all four faces, as it does in Noto Sans. Consider a kerning pair or a contextual 'f' with a curtailed top, and check the other accented forms of 'i'.
+- [*Retained as a future option*] Font substitutions or kerning to improve readability with colliding or close glyphs:
+    - Consider substituting an 'f' or 't' with a curtailed right cross when it is followed by another glyph with a cross, i.e. in 'ff', 'ft', 'tf' and 'tt', because the crosses end up very close to each other. The substitute would have the same width.
+    - Consider substituting an 'f' with a curtailed hook when it is followed by another glyph with a left vertical, e.g. 'bhijkl'. The substitute would have the same width.
+    - The top of the 'f' touches the diaeresis in 'fï' ('ï' is U+00EF) in all four faces, as it does in Noto Sans. Consider making this a kerning pair and check the other accented forms of 'i'.
 
 
 ## [2.012] - 2026-12-14
