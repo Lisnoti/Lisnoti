@@ -12,6 +12,10 @@
     - adding small spaces to '.' when surrounded by letters, e.g. in `parent.child`, and
     - adding small spaces and maybe condensing '::' when surrounded by letters, e.g. in `parent::child` .
 
+- [*Next release*] Add the dot to the bold maths zeros '𝟎' and '𝟬' (U+1D7CE and U+1D7EC), to match the zero in Lisnoti Code Bold.
+    - This will be inherited from Lisnoti.
+    - For avoidance of doubt, the Lisnoti 'Plain zero' stylistic set beinog considered would not be carried over to Lisnoti Code -- it would keep its dotted zero and its `ss03` would be unchanged.
+
 ## [0.907] - 2026-12-14
 
 ### Changed

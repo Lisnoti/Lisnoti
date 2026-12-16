@@ -10,7 +10,7 @@
 
 - [*Next release*] Lengthen the prime glyphs in maths contexts.
     - In 2.005 the script-size prime was placed higher than in Noto Sans Math, because Noto's looked too low in $f'(x)$.
-    - [lucamonaco035-wq](https://github.com/Lisnoti/Lisnoti/issues/19) pointed out that this has detached the prime for smaller letters, e.g. in $a'$.
+    - [lucamonaco035-wq](https://github.com/Lisnoti/Lisnoti/issues/19) pointed out that this results in prime looking slightly detached from smaller letters, e.g. in $a'$.
     - The proposed fix is to leave the upper part of the prime where it is and extend it downwards, so the new height is 313 vs old 258 and the new foot is 51 wide vs old 58 (which in effect extends the taper).
     - This (a) looks better to the author's eye, and (b) is more consistent with other maths fonts surveyed, most of which have a prime between 300 and 345 units tall.
     - This affects '′', '″', '‴' and '⁗' (U+2032, U+2033, U+2034 and U+2057) and the reversed primes '‵', '‶' and '‷' (U+2035, U+2036 and U+2037) when they are set as a superscript, e.g. $f'(x)$, at both script sizes and in all four faces.
@@ -19,14 +19,22 @@
 
 - [*Next release*] The logical or sign in '⩅' (U+2A45) is malformed -- make it consistent with the logical and in '⩄' (U+2A44)
 
-- [*Next release*] Consider adding small serifs to '∑' (N-ary Summation, U+2211), and propagating this to other glyphs based on it.
+- [*Next release*] Add the dot to the bold maths zeros '𝟎' and '𝟬' (U+1D7CE and U+1D7EC), including their script sizes, to match the zero in Lisnoti Bold.
+    - At present `\mathbf{0}` has a dot in LaTeX but `\symbf{0}` does not.
+    - This applies to Lisnoti, Lisnoti Caption and Lisnoti Code.
+    - If created for Lisnoti and Lisnoti Caption, stylistic set `ss03` ('Plain zero') should cover these too.
 
-- [*Long term -- not an immediate priority*] Consider creating a variable weight version of Lisnoti. (There is a variable weight version of Noto Sans, but not of Noto Sans Math.)
+- [*Next release*] *Consider* adding stylistic set `ss03` ('Plain zero'), which replaces the dotted zero with a plain one.
+    - The dotted zero remains the default.
+    - It will cover '0' (U+0030), '⁰' (U+2070), '₀' (U+2080), '↉' (U+2189), '𝟢' (U+1D7E2), the zeros in fractions and the script-size zeros in equations, in all four faces.
+    - This applies to Lisnoti and Lisnoti Caption, but not to Lisnoti Code.
 
 - [*Retained as a future option*] Font substitutions or kerning to improve readability with colliding or close glyphs:
-    - Consider substituting an 'f' or 't' with a curtailed right cross when it is followed by another glyph with a cross, i.e. in 'ff', 'ft', 'tf' and 'tt', because the crosses end up very close to each other. The substitute would have the same width.
-    - Consider substituting an 'f' with a curtailed hook when it is followed by another glyph with a left vertical, e.g. 'bhijkl'. The substitute would have the same width.
-    - The top of the 'f' touches the diaeresis in 'fï' ('ï' is U+00EF) in all four faces, as it does in Noto Sans. Consider making this a kerning pair and check the other accented forms of 'i'.
+    - *Consider* substituting an 'f' or 't' with a curtailed right cross when it is followed by another glyph with a cross, i.e. in 'ff', 'ft', 'tf' and 'tt', because the crosses end up very close to each other. The substitute would have the same width.
+    - *Consider* substituting an 'f' with a curtailed hook when it is followed by another glyph with a left vertical, e.g. 'bhijkl'. The substitute would have the same width.
+    - The top of the 'f' touches the diaeresis in 'fï' ('ï' is U+00EF) in all four faces, as it does in Noto Sans. *Consider* making this a kerning pair and/or substituting an 'f' with a curtailed hook. Check for collisions with other accented forms of 'i' and similar letters.
+
+- [*Long term -- not an immediate priority*] *Consider* creating a variable weight version of Lisnoti. (There is a variable weight version of Noto Sans, but not of Noto Sans Math.)
 
 
 ## [2.012] - 2026-12-14
