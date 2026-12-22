@@ -17,6 +17,8 @@
     - Review whether the text primes should be amended to match.
     - FAOD, the placement of other superscripts is unaffected.
 
+- [*Next release*] Make top right arm of 'α' (U+03B1) slightly narrower, i.e. reduce the widening, in Bold and Bold Italic.
+
 - [*Next release*] The logical or sign in '⩅' (U+2A45) is malformed -- make it consistent with the logical and in '⩄' (U+2A44)
 
 - [*Next release*] Add the dot to the bold maths zeros '𝟎' and '𝟬' (U+1D7CE and U+1D7EC), including their script sizes, to match the zero in Lisnoti Bold.
@@ -25,14 +27,16 @@
     - If created for Lisnoti and Lisnoti Caption, stylistic set `ss03` ('Plain zero') should cover these too.
 
 - [*Next release*] *Consider* adding stylistic set `ss03` ('Plain zero'), which replaces the dotted zero with a plain one.
-    - The dotted zero remains the default.
+    - Dotted zero remains the default.
     - It will cover '0' (U+0030), '⁰' (U+2070), '₀' (U+2080), '↉' (U+2189), '𝟢' (U+1D7E2), the zeros in fractions and the script-size zeros in equations, in all four faces.
     - This applies to Lisnoti and Lisnoti Caption, but not to Lisnoti Code.
 
+- [*Next release*] *Consider* making 'fï' ('ï' with diaeresis is U+00EF) a kerning pair. Check for collisions with other accented forms of 'i' and similar letters.
+
 - [*Retained as a future option*] Font substitutions or kerning to improve readability with colliding or close glyphs:
-    - *Consider* substituting an 'f' or 't' with a curtailed right cross when it is followed by another glyph with a cross, i.e. in 'ff', 'ft', 'tf' and 'tt', because the crosses end up very close to each other. The substitute would have the same width.
+    - *Consider* substituting an 'f' or 't' with a curtailed right cross when it is followed by another glyph with a cross, i.e. in 'ff', 'ft', 'tf' and 'tt', because the crosses end up very close to each other, particularly for 'ff' and 'ft'. The substitute would have the same width.
     - *Consider* substituting an 'f' with a curtailed hook when it is followed by another glyph with a left vertical, e.g. 'bhijkl'. The substitute would have the same width.
-    - The top of the 'f' touches the diaeresis in 'fï' ('ï' is U+00EF) in all four faces, as it does in Noto Sans. *Consider* making this a kerning pair and/or substituting an 'f' with a curtailed hook. Check for collisions with other accented forms of 'i' and similar letters.
+    - *Consider* substituting an 'f' with a curtailed hook when it is followed by an 'i' with a diaeresis, i.e. 'fï' ('ï' is U+00EF). Check for collisions with other accented forms of 'i' and similar letters. (Note that this may also be addressed by a kerning change, as noted elsewhere.)
 
 - [*Long term -- not an immediate priority*] *Consider* creating a variable weight version of Lisnoti. (There is a variable weight version of Noto Sans, but not of Noto Sans Math.)
 
