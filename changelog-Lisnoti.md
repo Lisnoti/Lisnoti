@@ -33,6 +33,8 @@
 
 - [*Next release*] *Consider* making 'fï' ('ï' with diaeresis is U+00EF) a kerning pair. Check for collisions with other accented forms of 'i' and similar letters.
 
+- [*Next release*] *Consider* adding proportional digits `pnum` (but retain the default as tabular `tnum`).
+
 - [*Retained as a future option*] Font substitutions or kerning to improve readability with colliding or close glyphs:
     - *Consider* substituting an 'f' or 't' with a curtailed right cross when it is followed by another glyph with a cross, i.e. in 'ff', 'ft', 'tf' and 'tt', because the crosses end up very close to each other, particularly for 'ff' and 'ft'. The substitute would have the same width.
     - *Consider* substituting an 'f' with a curtailed hook when it is followed by another glyph with a left vertical, e.g. 'bhijkl'. The substitute would have the same width.
